@@ -1,0 +1,80 @@
+{
+    "mt5": {
+        "symbol": "XAUUSD_o",
+        "magic_number": 777001,
+        "deviation_points": 30
+    },
+    "timeframes": {
+        "bias_tf": "H1",
+        "structure_tf": "M15",
+        "entry_tf": "M5"
+    },
+    "sessions": {
+        "allowed_utc": [
+            {
+                "name": "London Open",
+                "start": "07:00",
+                "end": "10:00"
+            },
+            {
+                "name": "LDN-NY Overlap",
+                "start": "12:00",
+                "end": "16:00"
+            }
+        ],
+        "block_friday_after_utc": "15:00"
+    },
+    "filters": {
+        "max_spread_points": 350,
+        "atr_period": 14,
+        "atr_min_ratio": 0.9,
+        "atr_lookback_avg": 50
+    },
+    "confidence": {
+        "threshold_trade": 60,
+        "weights": {
+            "htf_trend": 30,
+            "bos": 25,
+            "displacement": 20,
+            "fvg": 15,
+            "liquidity_sweep": 10
+        }
+    },
+    "entry": {
+        "displacement_body_atr": 1.2,
+        "displacement_body_ratio": 0.55,
+        "pullback_max_bars": 16,
+        "fvg_min_points": 100,
+        "continuation_body_ratio": 0.5
+    },
+    "risk": {
+        "risk_percent_base": 0.4,
+        "risk_percent_high": 0.8,
+        "confidence_high": 85,
+        "sl_atr_multiplier": 1.5,
+        "max_daily_loss_percent": 3.0,
+        "max_weekly_loss_percent": 8.0,
+        "max_consecutive_losses": 3,
+        "daily_profit_target_percent": 4.0,
+        "max_total_exposure_lots": 2.0
+    },
+    "scaling": {
+        "max_positions": 3,
+        "add_lot_ratio": 0.75,
+        "add_trigger_atr": 1.0,
+        "min_seconds_between_adds": 60
+    },
+    "trailing": {
+        "activate_after_rr": 1.0,
+        "swing_lookback": 20,
+        "atr_buffer_multiplier": 0.5
+    },
+    "engine": {
+        "poll_seconds": 2,
+        "one_cycle_at_a_time": true
+    },
+    "logging": {
+        "db_path": "trades.db",
+        "log_dir": "logs"
+    }
+}
